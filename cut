@@ -1,0 +1,54 @@
+ubuntu@ip-172-31-11-27:~/script$ cat cutiing
+hello how are you
+this is my first shell script
+good morning all
+ubuntu@ip-172-31-11-27:~/script$ cut -c2-4 cutiing
+ell
+his
+ood
+
+
+ubuntu@ip-172-31-11-27:~/script$ cut -c -2 cutiing
+he
+th
+go
+
+ubuntu@ip-172-31-11-27:~/script$ cut cutiing -c1-3,6-7 --output-delimiter ","
+hel, h
+thi,is
+goo,mo
+
+  ubuntu@ip-172-31-11-27:~/script$ cut -b2 cutiing
+e
+h
+o
+ubuntu@ip-172-31-11-27:~/script$ cut -c2 cutiing
+e
+h
+o
+
+ubuntu@ip-172-31-11-27:~/script$ cat cutiing | sed 's/hello/hi/'
+hi how are you
+this is my first shell script
+good morning all
+
+
+ubuntu@ip-172-31-11-27:~/script$ cat cutiing
+hello hi are you
+this is hi my first shell script
+good morning all, hi is the day
+good to see you
+ubuntu@ip-172-31-11-27:~/script$ sed 's/hi/how/g' cutiing
+hello how are you
+thows is how my first shell script
+good morning all, how is the day
+good to see you
+
+
+  ubuntu@ip-172-31-11-27:~/script$ sed 's/good/bad/' -i cutiing
+ubuntu@ip-172-31-11-27:~/script$ cat cutiing
+hello hi are you
+this is hi my first shell script
+bad morning all, hi is the day
+bad to see you
+
