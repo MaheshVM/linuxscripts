@@ -94,4 +94,47 @@ three
 happy
 morning
 
+ubuntu@ip-172-31-11-27:~/script$ cat cutiing
+hello hi are you
+this is hi my first shell script
+bad morning all, hi is the day
+bad to see you
+ubuntu@ip-172-31-11-27:~/script$ awk '{print $2 $3}' cutiing
+hiare
+ishi
+morningall,
+tosee
+
+print number of lines
+ubuntu@ip-172-31-11-27:~/script$ awk 'END{ print NR }' cutiing
+4
+
+ubuntu@ip-172-31-11-27:~/script$ awk '{ print $3, $2 }' cutiing
+are hi
+hi is
+all, morning
+see to
+ubuntu@ip-172-31-11-27:~/script$ cat cutiing
+hello hi are you
+this is hi my first shell script
+bad morning all, hi is the day
+bad to see you
+ubuntu@ip-172-31-11-27:~/script$ awk '{ print $4, $2 }' cutiing
+you hi
+my is
+hi morning
+you to
+
+ubuntu@ip-172-31-11-27:~/script$ awk '{ print $0,$2 }' cutiing
+hello hi are you  hi
+this is hi my first shell script is
+bad morning all, hi is the day morning
+bad to see you to
+ubuntu@ip-172-31-11-27:~/script$ awk '{ print $0 }' cutiing
+hello hi are you
+this is hi my first shell script
+bad morning all, hi is the day
+bad to see you
+
+
 
