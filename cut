@@ -52,3 +52,46 @@ this is hi my first shell script
 bad morning all, hi is the day
 bad to see you
 
+# replace a string and keep a orginal file in backup
+ubuntu@ip-172-31-11-27:~/script$ sed -i.bak -r 's/two/one/' file2.txt
+ubuntu@ip-172-31-11-27:~/script$ cat file2.txt
+hello
+one
+three
+happy
+morning
+ubuntu@ip-172-31-11-27:~/script$ ls -la
+total 48
+drwxrwxr-x 3 ubuntu ubuntu 4096 Mar 25 01:40 .
+drwxr-x--- 5 ubuntu ubuntu 4096 Mar 25 01:36 ..
+-rw-rw-r-- 1 ubuntu ubuntu   97 Mar 20 14:18 cutiing
+-rw-rw-r-- 1 ubuntu ubuntu   69 Mar 18 01:04 down.sh
+-rwxrwxr-x 1 ubuntu ubuntu   78 Mar  8 13:03 file
+-rwxrwxrwx 1 ubuntu ubuntu   60 Mar  8 12:58 file1.sh
+-rw-rw-r-- 1 ubuntu ubuntu   30 Mar 25 01:40 file2.txt
+-rw-rw-r-- 1 ubuntu ubuntu   30 Mar 25 01:23 file2.txt.bak
+-rw-rw-r-- 1 ubuntu ubuntu   30 Mar  9 01:26 file3.txt
+lrwxrwxrwx 1 ubuntu ubuntu   25 Mar  9 01:01 five -> /home/ubuntu/script/three
+drwxrwxr-x 2 ubuntu ubuntu 4096 Mar  9 01:15 loopback
+-rw-rw-r-- 1 ubuntu ubuntu   67 Mar  8 13:30 slice
+-rw-rw-r-- 1 ubuntu ubuntu   38 Mar  8 13:18 uniquefile
+ubuntu@ip-172-31-11-27:~/script$ cat file2.txt.bak
+hello
+two
+three
+happy
+morning
+
+
+awk
+
+ubuntu@ip-172-31-11-27:~/script$ awk 'BEGIN { i=o } { i++ } END { print i }' file2.txt
+5
+ubuntu@ip-172-31-11-27:~/script$ cat file2.txt
+hello
+one
+three
+happy
+morning
+
+
