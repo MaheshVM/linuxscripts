@@ -137,4 +137,10 @@ bad morning all, hi is the day
 bad to see you
 
 
+ubuntu@ip-172-31-11-27:~/script$ S=100
+ubuntu@ip-172-31-11-27:~/script$ echo | awk -v var=$S '{ print var }'
+100
+
+
+
 
