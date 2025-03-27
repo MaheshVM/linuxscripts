@@ -142,5 +142,28 @@ ubuntu@ip-172-31-11-27:~/script$ echo | awk -v var=$S '{ print var }'
 100
 
 
+ubuntu@ip-172-31-11-27:~/script$ cat file2.txt
+hello
+one
+three
+happy
+morning
+
+ubuntu@ip-172-31-11-27:~/script$ find . -name '*.txt' -exec sed -i 's/three/well/g' \{\} \;
+ubuntu@ip-172-31-11-27:~/script$ cat file3.txt
+
+one
+two
+welcome
+good morning
+ubuntu@ip-172-31-11-27:~/script$ cat file2.txt
+hello
+one
+well
+happy
+morning
+
+
+
 
 
