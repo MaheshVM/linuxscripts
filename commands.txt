@@ -44,4 +44,104 @@ echo ${s[@]}
 root@ip-172-31-18-134:/home/linuxscripts# bash array.sh
 10 20 30 40 50
 
+----------------------------------
+Debug enabled
+Add the -x option to enable debug tracing of a shell script.
+root@ip-172-31-18-134:/home/linuxscripts# bash -x array.sh
++ s=(10 20 30 40 50)
++ echo 10 20 30 40 50
+10 20 30 40 50
+
+loop
+#!/bin/bash
+
+
+for i in {1..10}
+do
+        echo $i
+done
+
+root@ip-172-31-18-134:/home/linuxscripts# bash loop.sh
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+-------------------------------
+
+function:
+root@ip-172-31-18-134:/home/linuxscripts# cat fun.sh
+#!/bin/bash
+
+
+function add()
+{
+        x=1
+        y=2
+        echo $((x+y))
+
+}
+
+
+add
+
+root@ip-172-31-18-134:/home/linuxscripts# bash fun.sh
+3
+
+with arguments
+root@ip-172-31-18-134:/home/linuxscripts# cat fun.sh
+#!/bin/bash
+
+
+function add()
+{
+
+
+        echo $(($1+$2))
+
+}
+
+
+add 1 3
+
+root@ip-172-31-18-134:/home/linuxscripts# bash fun.sh
+4
+
+Pipe 
+root@ip-172-31-18-134:/home/linuxscripts# ls | cat -n > x.txt
+root@ip-172-31-18-134:/home/linuxscripts# cat x.txt
+     1  ar.sh
+     2  array.sh
+     3  fun.sh
+     4  loop.sh
+     5  one.sh
+     6  store.txt
+     7  test.txt
+     8  x.txt
+     9  x.txtx
+
+if..else..
+
+root@ip-172-31-18-134:/home/linuxscripts# cat ifelse.sh
+#!/bin/bash
+
+x=2
+
+if [ $x -ge 10 ]
+then
+        echo "greater"
+else
+        echo "smaller"
+fi
+
+root@ip-172-31-18-134:/home/linuxscripts# bash ifelse.sh
+smaller
+
+
 
