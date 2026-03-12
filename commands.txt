@@ -13,3 +13,35 @@ root@ip-172-31-18-134:/home/linuxscripts# echo "good morning" >> store.txt
 root@ip-172-31-18-134:/home/linuxscripts# cat store.txt
 welcome
 good morning
+
+root@ip-172-31-18-134:/home/linuxscripts# cat < store.txt
+assad
+sdfsdf
+
+
+root@ip-172-31-18-134:/home/linuxscripts# x=abc; echo ${#x}
+3
+root@ip-172-31-18-134:/home/linuxscripts# sh ar.sh
+ar.sh: 4: Syntax error: "(" unexpected
+root@ip-172-31-18-134:/home/linuxscripts# bash ar.sh
+10
+root@ip-172-31-18-134:/home/linuxscripts# bash array.sh
+10
+root@ip-172-31-18-134:/home/linuxscripts# cat array.sh
+#!/bin/bash
+
+
+s=(10 20 30 40 50)
+echo ${s[0]}
+
+root@ip-172-31-18-134:/home/linuxscripts# cat array.sh
+#!/bin/bash
+
+
+s=(10 20 30 40 50)
+echo ${s[@]}
+
+root@ip-172-31-18-134:/home/linuxscripts# bash array.sh
+10 20 30 40 50
+
+
