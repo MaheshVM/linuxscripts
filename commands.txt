@@ -1,0 +1,15 @@
+echo command
+-----------------------------------
+root@ip-172-31-18-134:/home/linuxscripts# echo "hello wordl" > store.txt
+root@ip-172-31-18-134:/home/linuxscripts# ls
+one.sh  store.txt  test.txt
+root@ip-172-31-18-134:/home/linuxscripts# cat store.txt
+hello wordl
+root@ip-172-31-18-134:/home/linuxscripts# echo "welcome" > store.txt
+root@ip-172-31-18-134:/home/linuxscripts#
+root@ip-172-31-18-134:/home/linuxscripts# cat store.txt
+welcome
+root@ip-172-31-18-134:/home/linuxscripts# echo "good morning" >> store.txt
+root@ip-172-31-18-134:/home/linuxscripts# cat store.txt
+welcome
+good morning
