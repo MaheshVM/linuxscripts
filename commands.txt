@@ -73,6 +73,23 @@ root@ip-172-31-18-134:/home/linuxscripts# bash loop.sh
 9
 10
 
+root@ip-172-31-18-134:/home/linuxscripts# cat unt.sh
+x=0
+
+until [ $x -ge 10 ]                #till this condition is false below statements are executed , 
+do                                # when it is true exit from loop
+        echo $x
+        x=$(($x+1))
+done
+root@ip-172-31-18-134:/home/linuxscripts# bash unt.sh
+0
+1
+2
+3
+4
+5
+
+
 -------------------------------
 
 function:
@@ -173,6 +190,64 @@ root@ip-172-31-18-134:/etc# for i in {1..5}; do echo $i;done
 3
 4
 5
+
+root@ip-172-31-18-134:/home/linuxscripts# cat str.sh
+#!/bin/bash
+
+x=unt.sh
+if [ -f $x ]
+then
+        echo "regular file"
+else
+        echo "no file"
+fi
+root@ip-172-31-18-134:/home/linuxscripts# bash str.sh
+regular file
+
+
+root@ip-172-31-18-134:/home/linuxscripts# cat str.sh
+#!/bin/bash
+
+x="/etc/passwd"
+if [ -e $x ]
+then
+        echo "path exists"
+else
+        echo "does not exist"
+fi
+root@ip-172-31-18-134:/home/linuxscripts# bash str.sh
+path exists
+
+root@ip-172-31-18-134:/home/linuxscripts# bash eqstr.sh
+not equal
+root@ip-172-31-18-134:/home/linuxscripts# cat eqstr.sh
+#!/bin/bash
+
+s1="mahesh"
+s2="hello"
+
+if [ $s1 = $s2 ]
+then
+        echo "they are equal"
+else
+        echo "not equal"
+fi
+root@ip-172-31-18-134:/home/linuxscripts# vi eqstr.sh
+root@ip-172-31-18-134:/home/linuxscripts# bash eqstr.sh
+they are equal
+root@ip-172-31-18-134:/home/linuxscripts# cat eqstr.sh
+#!/bin/bash
+
+s1="mahesh"
+s2="mahesh"
+
+if [ $s1 = $s2 ]
+then
+        echo "they are equal"
+else
+        echo "not equal"
+fi
+
 
 
 
