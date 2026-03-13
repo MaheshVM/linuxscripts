@@ -125,6 +125,12 @@ root@ip-172-31-18-134:/home/linuxscripts# cat x.txt
      7  test.txt
      8  x.txt
      9  x.txtx
+root@ip-172-31-18-134:/home/linuxscripts# ls | cat > v.txt
+root@ip-172-31-18-134:/home/linuxscripts# cat v.txt
+10
+ar.sh
+array.sh
+fun.sh
 
 if..else..
 
@@ -142,6 +148,31 @@ fi
 
 root@ip-172-31-18-134:/home/linuxscripts# bash ifelse.sh
 smaller
+
+root@ip-172-31-18-134:/home/linuxscripts# read -n 2 var
+heroot@ip-172-31-18-134:/home/linuxscripts# read -n 5 var
+helloroot@ip-172-31-18-134:/home/linuxscripts# echo $var
+hello
+
+root@ip-172-31-18-134:/home/linuxscripts# read -s pwd
+root@ip-172-31-18-134:/home/linuxscripts# echo $pwd
+test
+
+root@ip-172-31-18-134:/home/linuxscripts# read -p "enter input:" var
+enter input:mahesh
+root@ip-172-31-18-134:/home/linuxscripts# echo $var
+mahesh
+
+root@ip-172-31-18-134:/home/linuxscripts# read -t 10 var1
+ff
+root@ip-172-31-18-134:/home/linuxscripts# echo $var1
+ff
+root@ip-172-31-18-134:/etc# for i in {1..5}; do echo $i;done
+1
+2
+3
+4
+5
 
 
 
