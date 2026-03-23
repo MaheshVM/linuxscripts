@@ -247,6 +247,97 @@ then
 else
         echo "not equal"
 fi
+=====================
+
+Find command
+root@ip-172-31-18-134:/home/linuxscripts# find . -name '*.txt' -print
+./store.txt
+./x.txt
+./f1.txt
+./v.txt
+./test.txt
+
+root@ip-172-31-18-134:/home/linuxscripts# find . ! -name '*.txt' -print
+.
+./array.sh
+./unt.sh
+./eqstr.sh
+./fun.sh
+./loop.sh
+./str.sh
+./one.sh
+./x.txtx
+./ar.sh
+./10
+./ifelse.sh
+
+root@ip-172-31-18-134:/home/linuxscripts# find . -mindepth 1 -name '*.txt' -print  #this indicates depth of the folder to look in in it
+./store.txt
+./x.txt
+./f1.txt
+./v.txt
+./test.txt
+
+File type Type argument
+Regular file f
+Symbolic link l
+Directory d
+Character special device c
+Block device b
+Socket s
+FIFO p
+
+
+root@ip-172-31-18-134:/home# find . -type d -print
+
+Access time (-atime): The timestamp when the file was last accessed
+Modification time (-mtime): The timestamp when the file was last modified
+Change time (-ctime): The timestamp when the metadata for a file (such as
+permissions or ownership) was last modified
+
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -atime -7 -print
+./f1.txt
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -mtime -7 -print
+./f1.txt
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -atime +7 -print
+./array.sh
+./store.txt
+./unt.sh
+./x.txt
+./eqstr.sh
+./fun.sh
+./loop.sh
+./str.sh
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -ctime -7 -print
+./f1.txt
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -ctime +7 -print
+./array.sh
+./store.txt
+./unt.sh
+./x.txt
+# Files having size greater than 2 kilobytes
+$ find . -type f -size +2k
+# Files having size less than 2 kilobytes
+$ find . -type f -size -2k
+# Files having size 2 kilobytes
+$ find . -type f -size 2k
+Instead of k, we can use these different size units:
+b: 512 byte blocks
+c: Bytes
+w: Two-byte words
+k: Kilobytes (1,024 bytes)
+M: Megabytes (1,024 kilobytes)
+G: Gigabytes (1,024 megabytes
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -size +2c -print
+./array.sh
+./store.txt
+./unt.sh
+./x.txt
+./eqstr.sh
+./f1.txt
+./fun.sh
+./loop.sh
+
 
 
 
