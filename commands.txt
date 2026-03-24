@@ -338,6 +338,33 @@ root@ip-172-31-18-134:/home/linuxscripts# find . -type f -size +2c -print
 ./fun.sh
 ./loop.sh
 
+Perform Action using Find command
+
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -size 13c -delete
+
+root@ip-172-31-18-134:/home/linuxscripts# find . -type f -atime -10 -exec cat {} \; >xyz.txt   # Note that the command is terminated with \;.
+cat: ./xyz.txt: input file is output file
+root@ip-172-31-18-134:/home/linuxscripts# ls
+10  ar.sh  array.sh  eqstr.sh  f1.txt  fun.sh  ifelse.sh  loop.sh  one.sh  str.sh  test.txt  unt.sh  v.txt  x.txt  x.txtx  xyz.txt
+root@ip-172-31-18-134:/home/linuxscripts# cat xyz.txt
+.
+./array.sh
+./store.txt
+./unt.sh
+./x.txt
+./eqstr.sh
+./f1.txt
+./fun.sh
+./loop.sh
+./str.sh
+./one.sh
+./v.txt
+./test.txt
+./x.txtx
+./ar.sh
+./10
+./ifelse.sh
+
 
 
 
